@@ -6,13 +6,13 @@ export class CreateUserDto {
         name: string;
 
         @IsNotEmpty()
-        @IsEmail()
+        @IsEmail({}, {message: "email không đúng định dạng"})
         email: string;
 
-        @IsNotEmpty({message: "name không được để trống"})
+        @IsNotEmpty({message: "password không được để trống"})
         password: string;
 
-        @IsNotEmpty({message: "name không được để trống"})
+        @IsNotEmpty({message: "phone không được để trống"})
         phone: string;
         address: string;
         image: string;
