@@ -1,18 +1,27 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from '@/modules/users/users.service';
+import { JwtService } from '@nestjs/jwt';
+import { comparePasswordHeper } from '@/helpers/util';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+     private jwtService: JwtService
+  ) {}
 
   async signIn(username: string, pass: string): Promise<any> {
     const user = await this.usersService.findByEmail(username);
-    if (user?.password !== pass) {
-      throw new UnauthorizedException();
+    const isValidPassword = await comparePasswordHeper(pass, user.password);
+    if (!isValidPassword) {
+      throw new UnauthorizedException("Username/Password không hợp lệ.");
     }
-    const { password, ...result } = user;
-    // TODO: Generate a JWT and return it here
-    // instead of the user object
-    return result;
+    
+    const payload = { sub: user._id, username: user.email};
+    return {
+      // 💡 Here the JWT secret key that's used for signing the payload 
+      // is the key that was passed in the JwtModule
+      access_token: await this.jwtService.signAsync(payload),
+    };
   }
 }

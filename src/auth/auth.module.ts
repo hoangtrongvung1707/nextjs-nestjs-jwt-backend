@@ -10,7 +10,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     JwtModule.registerAsync({
   imports: [ConfigModule],
   useFactory: async (configService: ConfigService) => ({
-    secretOrPrivateKey: configService.get<string>('SECRET_KEY'),
+    secret: configService.get<string>('SECRET_KEY'),
     signOptions: {
         expiresIn: configService.get<string>('JWT_ACCESS_TOKEN_EXPIRE'),
     },

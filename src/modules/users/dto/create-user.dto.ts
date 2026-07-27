@@ -12,7 +12,6 @@ export class CreateUserDto {
         @IsNotEmpty({message: "password không được để trống"})
         password: string;
 
-        @IsNotEmpty({message: "phone không được để trống"})
         phone: string;
         address: string;
         image: string;
