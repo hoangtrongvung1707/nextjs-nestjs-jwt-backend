@@ -6,4 +6,5 @@ export class CreateAuthDto {
 
     @IsNotEmpty({message: "password không được để trống"})
     password: string;
+    
 }

@@ -1,6 +1,6 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request} from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { CreateAuthDto } from './dto/create-auth.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 
 @Controller('auth')
@@ -8,11 +8,9 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post("login")
-  create(@Body() createAuthDto: CreateAuthDto) {
-    return this.authService.signIn(
-      createAuthDto.username, 
-      createAuthDto.password
-    );
+  @UseGuards(AuthGuard('local'))
+  handleLogin(@Request() req: Request) {
+    return "hoidanit"
   }
 
   

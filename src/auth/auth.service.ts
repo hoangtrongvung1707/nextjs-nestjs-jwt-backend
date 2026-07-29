@@ -10,18 +10,10 @@ export class AuthService {
      private jwtService: JwtService
   ) {}
 
-  async signIn(username: string, pass: string): Promise<any> {
+  async validateUser(username: string, pass: string): Promise<any> {
     const user = await this.usersService.findByEmail(username);
     const isValidPassword = await comparePasswordHeper(pass, user.password);
-    if (!isValidPassword) {
-      throw new UnauthorizedException("Username/Password không hợp lệ.");
-    }
-    
-    const payload = { sub: user._id, username: user.email};
-    return {
-      // 💡 Here the JWT secret key that's used for signing the payload 
-      // is the key that was passed in the JwtModule
-      access_token: await this.jwtService.signAsync(payload),
-    };
+    if (!user || !isValidPassword) return null;
+    return user;
   }
 }
