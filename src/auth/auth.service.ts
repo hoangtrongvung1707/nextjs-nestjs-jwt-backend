@@ -16,4 +16,11 @@ export class AuthService {
     if (!user || !isValidPassword) return null;
     return user;
   }
+
+  async login(user: any) {
+    const payload = { username: user.email, sub: user._id };
+    return {
+      access_token: this.jwtService.sign(payload),
+    };
+  }
 }

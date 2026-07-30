@@ -6,22 +6,24 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { LocalStrategy } from './passport/local.strategy';
 import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './passport/jwt.strategy';
+
 
 @Module({
   imports: [UsersModule,
-    JwtModule.registerAsync({
+  JwtModule.registerAsync({
     imports: [ConfigModule],
+    inject: [ConfigService],
     useFactory: async (configService: ConfigService) => ({
-      secret: configService.get<string>('SECRET_KEY'),
+      secret: configService.get<string>('JWT_SECRET'),
       signOptions: {
           expiresIn: configService.get<string>('JWT_ACCESS_TOKEN_EXPIRE'),
       }, 
     }),   
-    inject: [ConfigService],
   }),
   PassportModule
  ],
   controllers: [AuthController],
-  providers: [AuthService, LocalStrategy],
+  providers: [AuthService, LocalStrategy, JwtStrategy],
 })
 export class AuthModule {}
