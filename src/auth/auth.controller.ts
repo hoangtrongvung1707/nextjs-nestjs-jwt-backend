@@ -32,10 +32,14 @@ export class AuthController {
   @Public()
   testMail() {
     this.mailerService.sendMail({
-      to: 'hoangvung353@gmail.com',
+      to: 'hoangtrongvung1707@gmail.com',
       subject: 'Welcome!',
       text: 'Welcome to our application!',
-      html: '<b>Hello world with hoidanit</b>',
+      template: 'register',
+      context: {
+        name:"Eric",
+        activationCode: 123456789
+      }
     })
     return 'oke';
   }
